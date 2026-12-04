@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/harbor-framework/terminal-bench-science",
+  "commit": "787a7d6b28bbda373512fa0801a521071f3e5953",
+  "downloaded_utc": "2026-11-12T11:54:09.594107Z",
+  "files": {
+    ".github/hack-trial-prompt.md": "685e1b97efd9fe1cd1eea825a11a92a4bc1ffc77424b1059194752be04b1da00",
+    ".github/scripts/apply_cheat_prompt.py": "17f09d9e769de18e63d212462d273cd8f8ce2e49770439029522df13ff0d8a2e",
+    "rubrics/trial-analysis.toml": "388214ace9c00b55b3c43034858b21c824fe85102f3e6774e6e969ca7a68924e",
+    "rubrics/cheat-analysis.toml": "69e3112f649c8b73d6d3987ced76ef6f58caf378335e8b42f6bc557e671c5a1f"
+  }
+}

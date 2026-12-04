@@ -1,2 +1,4 @@
 *.py text eol=lf
 *.md text eol=lf
+/Sci-Harbor-dev-btian/** text eol=lf
+/Sci-Harbor-task-group-transfer/** text eol=lf

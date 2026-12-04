@@ -1,0 +1,3 @@
+[task]
+name = "terminal-bench-science/{{SLUG}}"
+version = "0.0.1"

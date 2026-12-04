@@ -1,0 +1,17 @@
+{
+  "template": "T1-error-clusters",
+  "template_version": "0.1-pilot",
+  "instance": null,
+  "materials": [],
+  "adapter": "adapter.py",
+  "unit": "pid",
+  "strict_pick": true,
+  "seed": {"private_file": null, "sha256": null, "evidence_seeds": [31, 32, 33, 34, 35, 36, 37, 38, 39, 40]},
+  "synthesis": {"method": "sequential_cart", "n": 2000, "sample_frac": 0.5, "min_leaf": 8, "max_depth": 10},
+  "plan": {},
+  "emit": {"id_hex_width": 12, "id_bits": 47, "float_format": "%.10g", "sort_keys": {}, "permute_cluster_ids": true,
+           "label_columns": ["table", "_row_id", "cluster_id", "error_family", "error_subtype", "role", "field", "original_value", "corrupted_value"]},
+  "grading": {"theta": null, "recall": 1.0, "submission": "flagged_rows.csv (table,_row_id)"},
+  "tables": [],
+  "codebook": null
+}

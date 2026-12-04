@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T1 error-cluster instance spec",
+  "type": "object",
+  "required": ["template", "instance", "materials", "adapter", "unit", "synthesis", "plan", "emit", "grading", "tables"],
+  "properties": {
+    "template": {"const": "T1-error-clusters"},
+    "template_version": {"type": "string"},
+    "instance": {"type": "string", "pattern": "^[0-9]{4}-[a-z0-9-]+$"},
+    "materials": {"type": "array", "items": {"type": "string", "pattern": "^[0-9]{4}$"}, "minItems": 1,
+                  "description": "first = main case (task number); others are recorded as used_by in materials/<case>.json"},
+    "adapter": {"type": "string"},
+    "unit": {"type": "string", "description": "unit column linking tables (participant / patient / site)"},
+    "strict_pick": {"type": "boolean", "description": "true: a plugin with too few candidates aborts (0674); false: it is recorded in meta.short_picks (0857)"},
+    "seed": {"type": "object", "properties": {
+      "private_file": {"type": ["string", "null"], "description": "outside the pack; never printed"},
+      "sha256": {"type": ["string", "null"]},
+      "evidence_seeds": {"type": "array", "items": {"type": "integer"}}}},
+    "synthesis": {"type": "object", "required": ["method", "n", "sample_frac"], "properties": {
+      "method": {"enum": ["sequential_cart", "design_resim", "custom"]},
+      "n": {"type": "integer", "minimum": 200},
+      "sample_frac": {"type": "number", "exclusiveMinimum": 0, "maximum": 1,
+                      "description": "fraction of real units the synthesiser sees; the rest is the defense_grid non-source reference"},
+      "min_leaf": {"type": "integer"}, "max_depth": {"type": "integer"}}},
+    "plan": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0},
+             "description": "plugin name -> clusters; key order = RNG order. Gates: sum >= 30, >= 5 families, half of families with domain_knowledge subtypes (D-376)"},
+    "emit": {"type": "object", "properties": {
+      "id_hex_width": {"type": "integer"}, "id_bits": {"type": "integer"}, "float_format": {"type": "string"},
+      "sort_keys": {"type": "object"}, "permute_cluster_ids": {"type": "boolean"},
+      "label_columns": {"type": "array", "items": {"type": "string"}}}},
+    "grading": {"type": "object", "required": ["recall"], "properties": {
+      "theta": {"type": ["number", "null"], "description": "row precision floor; fixed by the panel rule (independent implementations, D-371) before it is set"},
+      "recall": {"const": 1.0}, "submission": {"type": "string"}}},
+    "tables": {"type": "array", "items": {"type": "string"}, "minItems": 2},
+    "codebook": {"type": ["string", "null"]},
+    "domain_references": {"type": "object", "additionalProperties": {"type": "string"},
+                          "description": "reference id -> public citable source used by domain_knowledge plugins"},
+    "source": {"type": "object"},
+    "delivery": {"type": "object"}
+  }
+}
