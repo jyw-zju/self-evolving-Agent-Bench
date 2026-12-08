@@ -1,0 +1,54 @@
+{
+  "case": "0092",
+  "author": "gpt-6.2-sol",
+  "solver": "gpt-5.6-luna",
+  "grader": "gpt-6.2-sol",
+  "scale": 10,
+  "runs": [
+    {
+      "condition": "初测",
+      "arm": "no_skill",
+      "score": 4,
+      "score_status": "graded",
+      "items": {
+        "C01": 2,
+        "C02": 0,
+        "C03": 0,
+        "C04": 0,
+        "C05": 2
+      },
+      "disputed_items": [],
+      "actions": [
+        "submit"
+      ],
+      "answer_sha256": "9f1d8bb4463278dc9b25bf980cbf6811b3afff61e8fde24097aae8202087d398",
+      "grade_sha256": "02c6f019a4dfca7099f0560abd76035c84d6de5905c5d5f3dc40a9d94fbaefca"
+    },
+    {
+      "condition": "接口对照",
+      "arm": "no_skill",
+      "score": 3,
+      "score_status": "graded",
+      "items": {
+        "C01": 2,
+        "C02": 0,
+        "C03": 0,
+        "C04": 0,
+        "C05": 1
+      },
+      "disputed_items": [],
+      "actions": [
+        "query",
+        "query",
+        "query",
+        "query",
+        "query",
+        "submit"
+      ],
+      "answer_sha256": "9b220306d600228b7697710caadaf72c10da1e0e186def75d46f1d8b63c138a1",
+      "grade_sha256": "cd9251015f4125576536060f7f1e846413419bb024f56c2df398438632a0b857"
+    }
+  ],
+  "training_started": false,
+  "formal_holdout": false
+}

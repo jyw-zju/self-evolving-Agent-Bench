@@ -7,7 +7,7 @@ from pathlib import Path
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("case", choices=["0105", "0279"])
+    parser.add_argument("case", choices=["0012", "0092", "0105", "0107", "0279"])
     parser.add_argument("public", type=Path, help="directory containing the original public files")
     args = parser.parse_args()
     manifest = Path(__file__).resolve().parent / args.case / "C" / "input-sha256.json"
