@@ -7,6 +7,7 @@ import hashlib
 import json
 import math
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -18,6 +19,10 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import pack_paths
 import summarize_run
+import development_probes
+import group_method_screen
+import training_copy_screen
+import decision_step_screen
 
 
 def read(path):
@@ -59,10 +64,67 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def decision_receipt(design_path, task, targets):
+    """Check a private paired calculation. Scientific validity still needs review."""
+    task_id = task["id"]
+    check = task.get("decision_check")
+    require(isinstance(check, dict), f"{task_id}: missing decision_check")
+    for field in ("decision", "preferred_method", "alternative_method", "why_plausible",
+                  "public_evidence", "calculation", "consequence"):
+        require(isinstance(check.get(field), str) and check[field].strip(), f"{task_id}: missing {field}")
+    require(check["preferred_method"].strip().casefold() != check["alternative_method"].strip().casefold(),
+            f"{task_id}: methods must differ")
+    require(check.get("score_point") in targets, f"{task_id}: decision must affect a covered score point")
+    directory = design_path.parent / (design_path.name + ".evidence")
+    receipt = directory / (name(check.get("receipt_id")) + ".json")
+    require(not directory.is_symlink() and not receipt.is_symlink() and receipt.is_file()
+            and receipt.resolve().parent == directory.absolute(), f"{task_id}: missing or unsafe calculation receipt")
+    record = read(receipt)
+    require(isinstance(record, dict) and isinstance(record.get("inputs"), (dict, list)) and record["inputs"]
+            and isinstance(record.get("procedure"), str) and record["procedure"].strip(),
+            f"{task_id}: receipt must identify inputs and calculation")
+    rows = record.get("rows")
+    require(isinstance(rows, list) and rows, f"{task_id}: empty paired results")
+    cases = {}
+    for row in rows:
+        require(isinstance(row, list) and len(row) == 3, f"{task_id}: expected case, preferred and alternative")
+        key, preferred, alternative = row
+        require(isinstance(key, str) and key.strip() and key not in cases, f"{task_id}: ambiguous case id")
+        for value in (preferred, alternative):
+            require(isinstance(value, str) and value.strip(), f"{task_id}: decisions must be nonempty labels")
+        cases[key] = (preferred.strip().casefold(), alternative.strip().casefold())
+    witness = check.get("witness")
+    require(isinstance(witness, list) and len(witness) == 3 and all(isinstance(v, str) for v in witness),
+            f"{task_id}: missing witnessed change in a scored decision")
+    pair = tuple(v.strip().casefold() for v in witness[1:])
+    require(pair[0] != pair[1] and cases.get(witness[0]) == pair,
+            f"{task_id}: claimed decision change absent from the paired calculation")
+    try:
+        float(pair[0])
+        float(pair[1])
+    except ValueError:
+        pass
+    else:
+        raise ValueError(f"{task_id}: report the changed decision, not just two different numbers")
+    return receipt
+
+
 def load_design(path):
     path = Path(path).resolve()
     design = read(path)
     name(design["group_id"])
+    if "decision_step_version" in design:
+        require(type(design["decision_step_version"]) is int and design["decision_step_version"] == 1,
+                "unsupported decision step screen")
+    if "training_copy_version" in design:
+        require(type(design["training_copy_version"]) is int and design["training_copy_version"] == 1,
+                "unsupported training copy screen")
+    if "method_screen_version" in design:
+        require(type(design["method_screen_version"]) is int and design["method_screen_version"] == 1,
+                "unsupported regular-method screen")
+    if "selection_check_version" in design:
+        require(type(design["selection_check_version"]) is int and design["selection_check_version"] == 1,
+                "unsupported development point selection check")
     require(design.get("usage", "development") in ("development", "holdout"), "usage must be development or holdout")
     required_reviews = design.get("reviewers", 1)
     require(type(required_reviews) is int and required_reviews >= 1, "reviewers must be a positive integer")
@@ -94,6 +156,10 @@ def load_design(path):
             require(any(c["test_task"] == task["id"] for c in design["coverage"]), f"test lacks coverage: {task['id']}")
             targets = {c["score_point"] for c in design["coverage"] if c["test_task"] == task["id"]}
             require(targets.isdisjoint(task.get("guard_points", [])), "a target point cannot also be a guard")
+            if "decision_check_version" in design or "decision_check" in task:
+                require(type(design.get("decision_check_version")) is int and design["decision_check_version"] == 1,
+                        "unsupported decision check version")
+                decision_receipt(path, task, targets)
     return path, design
 
 
@@ -106,6 +172,32 @@ def prepare(args):
     source, design = load_design(args.design)
     root = Path(args.output).resolve()
     require(not root.exists(), f"output already exists: {root}")
+    protocol_path = getattr(args, "probe_protocol", None)
+    receipt = source.with_name(source.name + ".probes.json")
+    method_lock = getattr(args, "method_lock", None)
+    require(not (getattr(args, "method_review", None) or getattr(args, "blind_run", None)) or method_lock,
+            "blind comparison and reviews require a method lock")
+    if method_lock or receipt.exists() or "decision_step_version" in design or "training_copy_version" in design or "method_screen_version" in design or "selection_check_version" in design or any("development_scoring" in t for t in design["tasks"]):
+        require(protocol_path, "supply the frozen development protocol to prepare this design")
+    development_report = None
+    if protocol_path:
+        development_report = screened_audit(source, protocol_path, method_lock, getattr(args, "blind_run", None),
+                                           getattr(args, "method_review", None))
+        require(development_report["status"] not in ("reselect_training_copy", "pending_training_copies"),
+                development_report.get("summary", "training copy screen incomplete"))
+        require(development_report["status"] not in decision_step_screen.STOP, development_report.get("summary", ""))
+        if "method_screen" in development_report:
+            gate = development_report["method_screen"]["status"]
+            require(gate == "residual_supported", f"regular-method screen: {gate}; stop before group assembly")
+        if receipt.exists():
+            recorded = read(receipt)
+            require(recorded["protocol_sha256"] == development_report["protocol_sha256"]
+                    and recorded["design_sha256"] == development_report["design_sha256"],
+                    "design or protocol differs from its development audit")
+        require(development_report["status"] != "reselect", "shortcut earned credit; reselect the affected point")
+        require(development_report["status"] != "pending_selection_evidence", "missing evidence for point selection")
+        require(development_report["status"] == "ready_for_blind_pilot",
+                "development probes failed; return this design for revision")
     for t in design["tasks"]:
         pack = resolve(source.parent, t["pack"])
         require(not root.is_relative_to(pack) and not pack.is_relative_to(root), "private group and task packages must be separate")
@@ -118,7 +210,18 @@ def prepare(args):
     root.mkdir(parents=True)
     lock = {"design": design, "design_source": str(source), "design_sha256": digest(source), "calibrated_from": revision}
     (root / "private").mkdir()
+    if development_report is not None:
+        write(root / "private/development-audit.json", development_report)
     shutil.copyfile(source, root / "private/design.source.json")
+    if design.get("decision_check_version") == 1:
+        lock["decision_receipt_hashes"] = {}
+        for task in design["tasks"]:
+            if task["role"] == "test":
+                rid = name(task["decision_check"]["receipt_id"]) + ".json"
+                dest = root / "private/design.source.json.evidence" / rid
+                dest.parent.mkdir(exist_ok=True)
+                shutil.copyfile(source.parent / (source.name + ".evidence") / rid, dest)
+                lock["decision_receipt_hashes"][rid] = digest(dest)
     lock["brief_hashes"] = {}
     for task in design["tasks"]:
         relevant = [c for c in design["coverage"] if task["id"] in (c["train_task"], c["test_task"])]
@@ -155,11 +258,152 @@ def context(root):
     if not snapshot.exists():
         snapshot = Path(lock["design_source"])
     require(digest(snapshot) == lock["design_sha256"] and read(snapshot) == lock["design"], "locked design differs from its snapshot")
+    for rid, expected in lock.get("decision_receipt_hashes", {}).items():
+        receipt = snapshot.parent / (snapshot.name + ".evidence") / rid
+        require(receipt.is_file() and digest(receipt) == expected, "locked decision receipt has changed")
     return root, lock, Path(lock["design_source"]).parent
 
 
 def task_map(lock):
     return {t["id"]: t for t in lock["design"]["tasks"]}
+
+
+def development_audit(source, protocol_path):
+    path, design = load_design(source)
+    require(design.get("usage","development") == "development", "development probes cannot inspect a formal holdout")
+    protocol_path = Path(protocol_path).resolve()
+    protocol = read(protocol_path)
+    source_hash = digest(path)
+    metadata = {"design_sha256": source_hash, "protocol_sha256": digest(protocol_path)}
+    if "training_copy_version" in design or any("training_answer_files" in s for s in protocol["tasks"].values()):
+        copy = training_copy_screen.evaluate(design, source_hash, protocol, protocol_path.parent)
+        metadata["training_copy_screen"] = copy
+        metadata["summary"] = "\n".join(k + "：" + v["summary"] for k, v in copy["tasks"].items())
+        if copy["status"] != "continue_checks":
+            return dict(metadata, status=copy["status"])
+    if "decision_step_version" in design or any("decision_steps" in s for s in protocol["tasks"].values()):
+        steps = decision_step_screen.evaluate(design, source_hash, protocol, protocol_path.parent)
+        metadata["decision_step_screen"] = steps
+        lines = [k + "：" + v["summary"] for k, v in steps["tasks"].items()]
+        metadata["summary"] = "\n".join(filter(None, [metadata.get("summary"), *lines]))
+        if steps["status"] != "continue_checks":
+            return dict(metadata, status=steps["status"])
+    result = development_probes.evaluate(design, source_hash, protocol)
+    result.update(metadata)
+    return result
+
+
+def audit_design(args):
+    require(not Path(args.output).exists(), "audit output already exists")
+    result = screened_audit(args.design, args.probe_protocol, getattr(args, "method_lock", None),
+                            getattr(args, "blind_run", None), getattr(args, "method_review", None))
+    write(Path(args.output), result)
+    print(result["status"])
+    if "summary" in result:
+        print(result["summary"])
+
+
+def freeze_methods(args):
+    source, design = load_design(args.design)
+    require(design.get("usage", "development") == "development", "development methods cannot inspect a formal holdout")
+    tests = {t["id"] for t in design["tasks"] if t["role"] == "test"}
+    frozen = group_method_screen.freeze(args.plan, digest(source), digest(args.probe_protocol), tests)
+    encoded = json.dumps(frozen, ensure_ascii=False, sort_keys=True).encode("utf8")
+    frozen["lock_digest"] = hashlib.sha256(encoded).hexdigest()
+    path = Path(args.output)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("x", encoding="utf8") as stream:
+        json.dump(frozen, stream, ensure_ascii=False, indent=2)
+    print(f"frozen {len(frozen['plan']['methods'])} method(s): {frozen['lock_digest']}")
+
+
+def blind_submission(run, lock):
+    # Import the existing local blind runner's sealed Markdown, not an author's pass/fail label.
+    root = Path(run)
+    manifest = read(root / "freeze.json")
+    require(manifest["design_sha256"] == lock["design_sha256"] and "skill" in manifest and manifest["skill"] is None,
+            "blind run is for a different design or used a skill")
+    require(len(lock["plan"]["tasks"]) == 1, "blind run importer expects one C")
+    tid, task = next(iter(lock["plan"]["tasks"].items()))
+    hashes = set()
+    for p, checksum in manifest["files"].items():
+        require(digest(root / p) == checksum, "blind input or prompt changed")
+        hashes.add(checksum)
+    require(set(task["hashes"].values()) <= hashes, "blind public inputs differ from method inputs")
+    # Use the single effective trial, or the explicitly recorded transport recovery trial.
+    evidence = root / "evidence"
+    if (evidence / "transport-retry/seal.json").exists():
+        evidence = evidence / "transport-retry"
+        answer = root / "盲做报告.md"
+    else:
+        answer = root / "模型原答.md"
+    session, seal = read(evidence / "session.json"), read(evidence / "seal.json")
+    require(session["history_turns"] == 0 and session["thread_id"] == seal["thread_id"]
+            and digest(answer) == seal["answer_sha256"], "blind answer or session does not match seal")
+    blocks = re.findall(r"```json\s*(.*?)\s*```", answer.read_text(encoding="utf8"), re.I | re.S)
+    require(len(blocks) == 1, "expected one sealed blind JSON answer")
+    return {tid: json.loads(blocks[0])}, {"model": session["model"], "thread": session["thread_id"],
+                                          "answer_sha256": seal["answer_sha256"], "trials": 1}
+
+
+def screened_audit(source, protocol_path, lock_path, blind_run=None, review_path=None):
+    result = development_audit(source, protocol_path)
+    design = read(source)
+    require(not (blind_run or review_path) or lock_path, "blind comparison and reviews require a method lock")
+    if result["status"] in ("reselect_training_copy", "pending_training_copies") or result["status"] in decision_step_screen.STOP:
+        return result
+    if not lock_path:
+        if "method_screen_version" in design:
+            result["point_status"] = result["status"]
+            result["method_screen"] = {"status": "pending_method_lock"}
+            result["status"] = "pending_method_lock"
+        return result
+    lock = read(lock_path)
+    checksum = lock.pop("lock_digest")
+    require(hashlib.sha256(json.dumps(lock, ensure_ascii=False, sort_keys=True).encode("utf8")).hexdigest() == checksum,
+            "frozen method plan changed")
+    blind, provenance = blind_submission(blind_run, lock) if blind_run else (None, None)
+    review = read(review_path) if review_path else {"lock_digest": checksum, "tasks": {}}
+    require(review["lock_digest"] == checksum, "residual review belongs to another frozen method plan")
+    group = group_method_screen.screen(lock, design, result["design_sha256"], read(protocol_path),
+                                       result["protocol_sha256"], result, blind, review["tasks"])
+    result["point_status"] = result["status"]
+    result["method_screen"] = dict(group, lock_digest=checksum, blind_record=provenance,
+                                   review_sha256=digest(review_path) if review_path else None)
+    if group["status"] != "residual_supported":
+        result["status"] = group["status"]
+    return result
+
+
+def revision_feedback(args):
+    parent = Path(args.revise).resolve()
+    report = development_audit(parent,args.probe_protocol)
+    previous = read(Path(args.prior_audit))
+    previous.pop("revised_from_sha256", None)  # provenance of an earlier round, outside its scoring inputs
+    if "method_screen" in previous:
+        require(previous["method_screen"]["status"] == "pending_method_lock",
+                "use the group-level diagnosis before starting another scoring revision")
+        previous.pop("method_screen")
+        previous["status"] = previous.pop("point_status")
+    require(report == previous, "prior report differs from replay of its design and protocol")
+    require(report["status"] not in ("reselect_training_copy", "pending_training_copies"), report.get("summary", ""))
+    require(report["status"] not in decision_step_screen.STOP, report.get("summary", ""))
+    require(report["status"] != "reselect", "shortcut earned credit; review C observations and scoring")
+    require(report["status"]=="rework", "no failed scoring probes to repair")
+    protocol = read(Path(args.probe_protocol))
+    contracts = {k:{f:spec[f] for f in ("scope","points","allowed_fields","core_fields")}
+                 for k,spec in protocol["tasks"].items()}
+    return ("\nThis is a private development revision. Retain the training tasks, tested population, "
+            "scientific question and probe scope. Address the witnessed failures yourself. "
+            "For each test declare development_scoring with scope and required_fields mapping each "
+            "score-point ID to the fields jointly required for that point, consistent with the public task "
+            "and proposed verifier. The optional downstream_basis accepts reference_support (default) "
+            "or submitted_support, which recomputes the downstream point on the reported intermediate. "
+            "The A-only and B-only errors must each lose just their own point. Explain the revision in the authoring_requirement. Do not insert "
+            "private answers into public instructions. If the scope cannot support a repair, report insufficient."
+            "\nPrevious design:\n"+json.dumps(read(parent),ensure_ascii=False)
+            +"\nMeasured counterexamples and existing scores:\n"+json.dumps(report,ensure_ascii=False)
+            +"\nAvailable observable fields for these fixed probes:\n"+json.dumps(contracts,ensure_ascii=False))
 
 
 def design_group(args):
@@ -198,9 +442,50 @@ Target root for new packages: """ + str(Path(args.pack_root).resolve())
     prompt += "\nTraining task count: " + str(args.train)
     prompt += "\nTest task count: " + str(args.test)
     prompt += "\nSource paths:\n" + "\n".join(str(p) for p in sources)
+    revising = getattr(args, "revise", None)
+    protocol_path = getattr(args,"probe_protocol",None)
+    require(bool(revising)==bool(getattr(args,"prior_audit",None)), "revision requires both parent design and prior audit")
+    if revising:
+        require(protocol_path, "revision requires the original probe protocol")
+        parent_hash = digest(Path(revising))
+    if protocol_path:
+        audit_output = output.with_name(output.name + ".probes.json")
+        require(not audit_output.exists(), "probe output already exists")
+        protocol_hash = digest(Path(protocol_path))
+        if revising:
+            prompt += revision_feedback(args)
+        if not revising:
+            spec = read(Path(protocol_path))
+            contracts = {k:{f:s[f] for f in ("scope","points","allowed_fields","core_fields")} for k,s in spec["tasks"].items()}
+            prompt += "\nDeclare development_scoring.scope and development_scoring.required_fields per test for these private probe contracts: "+json.dumps(contracts,ensure_ascii=False)
+    prompt += f"""
+This is a version 1 decision check. Include top-level decision_check_version: 1.
+For every test task add decision_check with these fields: decision (what choice remains
+for the solver), preferred_method, alternative_method, why_plausible, public_evidence
+(what in the solver-visible inputs favors one method for this research target),
+calculation (how to reproduce it), consequence (which scientific conclusion changes),
+score_point (one of its covered IDs), receipt_id (ASCII identifier) and witness
+([case_id, preferred_decision, alternative_decision], all strings).
+Run both methods on the same proposed test observations before submitting. For each
+receipt save the calculation result to {output}.evidence/<receipt_id>.json next
+to the design, with inputs, procedure and rows of [case_id,preferred,alternative].
+Use stable distinct case IDs and comparable decision labels, not names of the methods,
+raw numerical drift, rounding, or different wording for the same conclusion.
+The witness must be an actual row with a different scored conclusion. If no such case
+can be demonstrated, use the insufficient outcome and report what you tried.
+The public research goal must leave the choice open; prescribing the preferred
+algorithm defeats this check. Private calculations stay outside learner inputs.
+"""
     output.parent.mkdir(parents=True, exist_ok=True)
-    cmd = [args.codex, "exec", "--skip-git-repo-check", "-C", str(Path(args.project).resolve()),
+    project = Path(args.project).resolve()
+    receipt_dir = output.parent / (output.name + ".evidence")
+    require(not receipt_dir.is_symlink() and (not receipt_dir.exists() or
+            (receipt_dir.is_dir() and not any(receipt_dir.iterdir()))), "design receipt directory is not empty or safe")
+    receipt_dir.mkdir(exist_ok=True)
+    cmd = [args.codex, "exec", "--sandbox", "workspace-write", "--skip-git-repo-check", "-C", str(project),
            "--output-last-message", str(output)]
+    if not receipt_dir.is_relative_to(project):
+        cmd.extend(["--add-dir", str(receipt_dir)])
     if args.model:
         cmd.extend(["--model", args.model])
     cmd.append("-")
@@ -211,9 +496,41 @@ Target root for new packages: """ + str(Path(args.pack_root).resolve())
         require(generated.get("reason") and generated.get("missing"), "insufficient design needs reason and missing materials")
         print("insufficient materials; keep the original single task and inspect the output")
         return
+    changed = False
+    if "decision_check_version" not in generated:
+        # A rejected new draft must not become a legacy draft when reopened by prepare.
+        generated["decision_check_version"] = 1
+        changed = True
+    if generated.get("usage", "development") == "development" and "selection_check_version" not in generated:
+        generated["selection_check_version"] = 1
+        changed = True
+    if generated.get("usage", "development") == "development" and "method_screen_version" not in generated:
+        generated["method_screen_version"] = 1
+        changed = True
+    if generated.get("usage", "development") == "development" and args.train >= 2 and "training_copy_version" not in generated:
+        generated["training_copy_version"] = 1
+        changed = True
+    if generated.get("usage", "development") == "development" and args.train >= 2 and "decision_step_version" not in generated:
+        generated["decision_step_version"] = 1
+        changed = True
+    if changed:
+        write(output, generated)
     _, checked = load_design(output)
     require(sum(t["role"] == "train" for t in checked["tasks"]) == args.train, "train task count differs from request")
     require(sum(t["role"] == "test" for t in checked["tasks"]) == args.test, "test task count differs from request")
+    if protocol_path:
+        require(digest(Path(protocol_path))==protocol_hash, "development protocol changed during authoring")
+        report = screened_audit(output, protocol_path, None)
+        if revising:
+            require(digest(Path(revising)) == parent_hash, "parent design changed during authoring")
+            report["revised_from_sha256"] = parent_hash
+        write(audit_output, report)
+        print(f"development probes: {report['status']} ({audit_output})")
+        if "summary" in report:
+            print(report["summary"])
+    elif "selection_check_version" in checked:
+        print("pending: check unchanged training submissions, public inputs and single-step omissions, "
+              "then replay point shortcuts and freeze conventional methods before prepare")
     print(f"draft design: {output}; independent review is still required")
 
 
@@ -810,12 +1127,33 @@ def main():
     p.add_argument("--codex", default="codex")
     p.add_argument("--project", default=str(HERE.parents[1]))
     p.add_argument("--model")
+    p.add_argument("--probe-protocol", help="private frozen inputs and scoring probes for development only")
+    p.add_argument("--revise", help="previous design to revise after a failed probe")
+    p.add_argument("--prior-audit", help="previous report, replayed before the revision")
     p.set_defaults(func=design_group)
+    p = sub.add_parser("freeze-methods", help="lock public inputs, complete method implementations and shared budget before scoring")
+    p.add_argument("design")
+    p.add_argument("--probe-protocol", required=True)
+    p.add_argument("--plan", required=True)
+    p.add_argument("--output", required=True)
+    p.set_defaults(func=freeze_methods)
+    p = sub.add_parser("audit-design", help="check A-only and B-only mistakes and transfer of the training conclusion")
+    p.add_argument("design")
+    p.add_argument("--probe-protocol", required=True)
+    p.add_argument("--output", required=True)
+    p.set_defaults(func=audit_design)
+    p.add_argument("--method-lock")
+    p.add_argument("--blind-run", help="optional directory of a sealed local no-skill trial")
+    p.add_argument("--method-review", help="post-score residual evidence bound to the frozen method lock")
     p = sub.add_parser("prepare")
     p.add_argument("design")
     p.add_argument("--output", required=True)
     p.add_argument("--calibrated-from")
+    p.add_argument("--probe-protocol", help="replay the development controls before preparing a checked design")
     p.set_defaults(func=prepare)
+    p.add_argument("--method-lock")
+    p.add_argument("--blind-run")
+    p.add_argument("--method-review")
     p = sub.add_parser("author")
     p.add_argument("group")
     p.add_argument("--task", required=True)

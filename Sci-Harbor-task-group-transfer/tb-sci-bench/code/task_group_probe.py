@@ -16,10 +16,11 @@ import task_group as group
 import summarize_run
 
 EXAMPLES = Path(__file__).resolve().parents[1] / "examples/task-group"
-FIXTURES = {
-    "copy_probe_fixture.py": EXAMPLES / "offline_verifier.py",
-    "test_outputs.py": EXAMPLES / "real-example/test_outputs.py",
-}
+FIXTURES = (
+    ("copy_probe_fixture.py", EXAMPLES / "offline_verifier.py"),
+    ("test_outputs.py", EXAMPLES / "real-example/test_outputs.py"),
+    ("test_outputs.py", EXAMPLES / "real-example/split_rules_grader.py"),
+)
 
 
 def relative(value):
@@ -69,7 +70,7 @@ def capture(command, cwd, log):
 
 
 def run_fixture(test_pack, attempt):
-    matches = [test_pack / "tests" / filename for filename, canonical in FIXTURES.items()
+    matches = [test_pack / "tests" / filename for filename, canonical in FIXTURES
                if canonical.is_file() and (test_pack / "tests" / filename).is_file()
                and group.digest(test_pack / "tests" / filename) == group.digest(canonical)]
     group.require(len(matches) == 1, "python-fixture needs one exact repository example verifier; run other verifiers with Harbor")

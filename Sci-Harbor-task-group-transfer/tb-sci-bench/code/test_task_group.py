@@ -50,6 +50,62 @@ class TaskGroupTests(unittest.TestCase):
             self.assertIn(original_method, actual_prompt)
             self.assertIn("你负责把一道题从开工推进到验收", actual_prompt)
 
+    def test_decision_evidence_requires_an_observed_scored_disagreement(self):
+        with tempfile.TemporaryDirectory() as temp:
+            source = Path(temp) / "new.json"
+            design = task_group.read(self.work / "design.json")
+            design["decision_check_version"] = 1
+            task = next(t for t in design["tasks"] if t["role"] == "test")
+            check = dict(decision="include or exclude", preferred_method="paired", alternative_method="pooled",
+                         why_plausible="both use the same units", public_evidence="units form pairs",
+                         calculation="compare both rules on each unit", consequence="one unit changes group",
+                         score_point="independent_events", receipt_id="comparison", witness=["u1","keep","drop"])
+            task_group.write(source, design)
+            with self.assertRaisesRegex(ValueError, "missing decision_check"):
+                task_group.load_design(source)
+            task["decision_check"] = check
+            task_group.write(source, design)
+            with self.assertRaisesRegex(ValueError, "missing or unsafe"):
+                task_group.load_design(source)
+            evidence = source.parent / "new.json.evidence/comparison.json"
+            evidence.parent.mkdir()
+            record = {"inputs":["paired data"], "procedure":"evaluate the two rules", "rows":[["u1","keep","keep"]]}
+            task_group.write(evidence, record)
+            with self.assertRaisesRegex(ValueError, "absent"):
+                task_group.load_design(source)
+            record["rows"] = [["u1","keep","drop"]]
+            task_group.write(evidence, record)
+            task_group.load_design(source)
+            group = Path(temp) / "group"
+            task_group.prepare(argparse.Namespace(design=source, output=group))
+            archived = group / "private/design.source.json.evidence/comparison.json"
+            self.assertEqual(task_group.read(archived), record)
+            archived.write_text("{}", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "receipt has changed"):
+                task_group.context(group)
+            check["witness"] = ["u1","0.501","0.502"]
+            record["rows"] = [check["witness"]]
+            task_group.write(evidence, record)
+            task_group.write(source, design)
+            with self.assertRaisesRegex(ValueError, "two different numbers"):
+                task_group.load_design(source)
+
+    def test_new_model_draft_cannot_skip_check_by_omitting_version(self):
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp) / "draft.json"
+            args = argparse.Namespace(output=output, source=[self.work], train=2, test=1,
+                                      pack_root=self.work / "packs", codex="codex", project=self.work, model=None)
+            def emit_legacy(cmd, **kwargs):
+                self.assertIn("--add-dir", cmd)
+                self.assertEqual(Path(cmd[cmd.index("--add-dir")+1]), output.parent / "draft.json.evidence")
+                task_group.write(output, task_group.read(self.work / "design.json"))
+                return subprocess.CompletedProcess(cmd, 0)
+            with mock.patch.object(task_group.subprocess, "run", side_effect=emit_legacy):
+                with self.assertRaisesRegex(ValueError, "missing decision_check"):
+                    task_group.design_group(args)
+            with self.assertRaisesRegex(ValueError, "missing decision_check"):
+                task_group.load_design(output)
+
     def test_test_material_is_absent_and_injection_is_rejected(self):
         _, lock, base = task_group.context(self.group)
         task_group.check_stage(self.stage, lock, base, self.group)
