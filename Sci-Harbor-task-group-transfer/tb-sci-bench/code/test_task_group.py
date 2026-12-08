@@ -93,7 +93,7 @@ class TaskGroupTests(unittest.TestCase):
     def test_new_model_draft_cannot_skip_check_by_omitting_version(self):
         with tempfile.TemporaryDirectory() as temp:
             output = Path(temp) / "draft.json"
-            args = argparse.Namespace(output=output, source=[self.work], train=2, test=1,
+            args = argparse.Namespace(output=output, unpiloted_design=True, source=[self.work], train=2, test=1,
                                       pack_root=self.work / "packs", codex="codex", project=self.work, model=None)
             def emit_legacy(cmd, **kwargs):
                 self.assertIn("--add-dir", cmd)

@@ -63,8 +63,8 @@ def copy_temporary_login(dest):
 
 
 class Session:
-    def __init__(self, model="gpt-6.2-sol", effort="medium"):
-        if model != "gpt-6.2-sol" or effort != "medium":
+    def __init__(self, model="gpt-6.2-sol", effort="medium", *, development_model=False):
+        if (not development_model and model != "gpt-6.2-sol") or effort != "medium":
             raise ValueError("model and effort are fixed by this calibration")
         self.model, self.effort = model, effort
         self.proc = self.temp = self.thread_id = None

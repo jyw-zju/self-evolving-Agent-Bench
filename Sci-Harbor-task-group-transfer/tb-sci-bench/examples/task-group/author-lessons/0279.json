@@ -1,0 +1,12 @@
+{
+  "author_rule": "设计训练时，把“能否自行认出何时应当使用这条方法”和“已知方法后能否正确计算”分别检验。先冻结目标评分项，复测分别报告原失分项和总分；若只改善了其他项，检查训练中是否总是由题面点明适用条件。",
+  "reviewer": "据 0279 已封存的逐项对照整理，作为开发经验",
+  "case": "0279",
+  "source": "cases/0279/results.json",
+  "observed": {
+    "baseline_runs": 1,
+    "skill_runs": 1,
+    "target_delta": 0,
+    "total_delta": 2
+  }
+}

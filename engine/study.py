@@ -141,9 +141,9 @@ def text_turn(model,p,prompt,seconds=500):
     return result["text"]
 
 
-def public_prompt(lab):
+def public_prompt(lab, instruction="instruction.md"):
     examples = {key:read_public(p) for key,p in lab.files.items() if p.suffix.lower()==".csv" and p.stat().st_size<=1300}
-    return ("Independently answer the research objective in instruction.md. Use only this public packet. "
+    return (f"Independently answer the research objective in {instruction}. Use only this public packet. "
         "All records are available. You have six decisions including final submission and up to 900 seconds. "
         "For a calculation send a JSON object with action=query, sql=<one read-only SQLite SELECT or WITH>. "
         "SQLite includes standard aggregates, windows, math, JSON, and corr(x,y) and spearman(x,y). "
@@ -154,11 +154,11 @@ def public_prompt(lab):
         +json.dumps({"documents":lab.docs,"tables":lab.tables,"small_csv_text":examples},ensure_ascii=False))
 
 
-def solve(label,skill=None):
+def solve(label,skill=None, *, public_dir=None, instruction="instruction.md"):
     def run(model,p):
-        lab=Lab(ROOT/label/"public")
+        lab=Lab(public_dir if public_dir is not None else ROOT/label/"public")
         try:
-            common=public_prompt(lab)
+            common=public_prompt(lab,instruction)
             prompt=common if skill is None else common+"\nFrozen training note:\n"+skill
             save(p/"view.json",{"model":model.model,"task":label,
                 "common_sha256":hashlib.sha256(common.encode()).hexdigest(),

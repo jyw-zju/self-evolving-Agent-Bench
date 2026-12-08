@@ -23,6 +23,7 @@ import development_probes
 import group_method_screen
 import training_copy_screen
 import decision_step_screen
+import development_pilot
 
 
 def read(path):
@@ -113,6 +114,8 @@ def load_design(path):
     path = Path(path).resolve()
     design = read(path)
     name(design["group_id"])
+    if "development_pilot" in design:
+        development_pilot.validate_design(design, path.parent)
     if "decision_step_version" in design:
         require(type(design["decision_step_version"]) is int and design["decision_step_version"] == 1,
                 "unsupported decision step screen")
@@ -261,6 +264,8 @@ def context(root):
     for rid, expected in lock.get("decision_receipt_hashes", {}).items():
         receipt = snapshot.parent / (snapshot.name + ".evidence") / rid
         require(receipt.is_file() and digest(receipt) == expected, "locked decision receipt has changed")
+    if "development_pilot" in lock["design"]:
+        development_pilot.validate_design(lock["design"], Path(lock["design_source"]).parent)
     return root, lock, Path(lock["design_source"]).parent
 
 
@@ -412,6 +417,12 @@ def design_group(args):
     require(args.train > 0 and args.test > 0, "train and test counts must be positive")
     sources = [Path(p).resolve() for p in args.source]
     require(all(p.exists() for p in sources), "a material path does not exist")
+    pilot_path = getattr(args, "pilot", None)
+    if not pilot_path and not getattr(args, "unpiloted_design", False):
+        raise ValueError("start with draft-c, pilot freeze/trial/record/status/target; provide --pilot to design A/B")
+    pilot = development_pilot.binding(pilot_path) if pilot_path else None
+    if pilot:
+        require(args.test == 1, "one frozen development C per pilot")
     coordinator = (HERE.parent / "prompts/task-group-coordinator.md").read_text(encoding="utf-8")
     prompt = coordinator + """
 
@@ -442,6 +453,14 @@ Target root for new packages: """ + str(Path(args.pack_root).resolve())
     prompt += "\nTraining task count: " + str(args.train)
     prompt += "\nTest task count: " + str(args.test)
     prompt += "\nSource paths:\n" + "\n".join(str(p) for p in sources)
+    if pilot:
+        prompt += "\nReuse this EXACT frozen C package and ID. Design only the training tasks. Cover only the selected target point IDs. Use independent training observations. Teach recognition of the trigger as well as what decision to make; give evidence that distinguishes it from a case where the rule does not apply. Never copy C observations, answers, grading evidence or private feedback into training inputs.\n" + json.dumps(pilot,ensure_ascii=False)
+    if getattr(args, "after_revision", None):
+        require(pilot, "training revision requires its original pilot")
+        previous = development_pilot.assess(pilot_path, args.after_revision)
+        require(previous["training_result"] != "no_retest", "no scored skill retest in this revision")
+        prompt += "\nPrevious training on the same development C: " + json.dumps(previous,ensure_ascii=False)
+        prompt += "\nInspect the still-missed target. Revise training and its ability to teach when to act; preserve C and its rubric."
     revising = getattr(args, "revise", None)
     protocol_path = getattr(args,"probe_protocol",None)
     require(bool(revising)==bool(getattr(args,"prior_audit",None)), "revision requires both parent design and prior audit")
@@ -497,6 +516,9 @@ algorithm defeats this check. Private calculations stay outside learner inputs.
         print("insufficient materials; keep the original single task and inspect the output")
         return
     changed = False
+    if pilot:
+        generated["development_pilot"] = pilot
+        changed = True
     if "decision_check_version" not in generated:
         # A rejected new draft must not become a legacy draft when reopened by prepare.
         generated["decision_check_version"] = 1
@@ -537,6 +559,8 @@ algorithm defeats this check. Private calculations stay outside learner inputs.
 def author(args):
     root, lock, _ = context(args.group)
     require(args.task in task_map(lock), "unknown task")
+    if lock["design"].get("development_pilot", {}).get("id") == args.task:
+        raise ValueError("C is frozen; author only the training tasks")
     brief = root / "private/briefs" / args.task / "task_group_brief.md"
     if "brief_hashes" in lock:
         require(digest(brief) == lock["brief_hashes"][args.task], "authoring brief changed; prepare the revised design")
@@ -1118,7 +1142,12 @@ def report(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
+    development_pilot.register(sub)
     p = sub.add_parser("design")
+    p.add_argument("--after-revision", help="use item-level feedback from an earlier training revision")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--pilot", help="development pilot with frozen targets")
+    mode.add_argument("--unpiloted-design", action="store_true", help="traditional joint design, including formal holdouts")
     p.add_argument("--source", action="append", required=True)
     p.add_argument("--output", required=True)
     p.add_argument("--pack-root", required=True)
