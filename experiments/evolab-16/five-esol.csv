@@ -1,0 +1,16 @@
+task,condition,rep,status,primary,raw,maximum,model,seconds,tokens
+05-C1,base,1,sealed,False,7,15,gpt-5.6-luna,33.05,10357
+05-C1,demo-summary,1,sealed,False,6,15,gpt-5.6-luna,41.73,10913
+05-C1,gdpevo-creator,1,sealed,False,6,15,gpt-5.6-luna,34.9,10882
+05-C1,trace-summary,1,sealed,False,6,15,gpt-5.6-luna,43.79,21195
+05-C1,reasoningbank,1,sealed,False,7,15,gpt-5.6-luna,37.88,19794
+05-C1,demo-summary,2,sealed,True,12,15,gpt-5.6-luna,44.45,20336
+05-C1,gdpevo-creator,2,sealed,False,9,15,gpt-5.6-luna,49.08,11319
+05-C1,trace-summary,2,sealed,True,7,15,gpt-5.6-luna,55.91,21855
+05-C1,reasoningbank,2,sealed,False,9,15,gpt-5.6-luna,45.5,19974
+05-C1,base,2,sealed,False,9,15,gpt-5.6-luna,39.77,10372
+05-C1,gdpevo-creator,3,sealed,False,9,15,gpt-5.6-luna,30.95,10882
+05-C1,trace-summary,3,sealed,True,11,15,gpt-5.6-luna,47.83,11345
+05-C1,reasoningbank,3,sealed,False,7,15,gpt-5.6-luna,38.1,10432
+05-C1,base,3,sealed,False,7,15,gpt-5.6-luna,26.82,10001
+05-C1,demo-summary,3,sealed,False,6,15,gpt-5.6-luna,38.9,10838

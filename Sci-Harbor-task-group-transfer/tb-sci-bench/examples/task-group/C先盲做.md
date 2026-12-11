@@ -19,4 +19,14 @@
 {"earned":0,"cause":"scientific","error_id":"unverified-assumption","public_evidence":"observations.csv","decision":"是否保留原精度标注","reason":"原答直接沿用了汇总表的精度，缺少对该假设的验证"}
 ```
 
+## 已有 skill 的开发题
+
+用现成的 skill 定考点时，给 `draft-c` 提供 skill 文件、论文证据摘录和可用数据。首版接受合计不超过 256 KiB 的 UTF-8 材料，论文中的图表可以先整理成带页码和表号的文本与 CSV。通过 `--public-data` 指定原样放入题包的源文件，该选项可重复使用。
+
+```sh
+tg draft-c --skill SKILL.md --skill-ref REPOSITORY@COMMIT --source materials --public-data materials/observations.csv --output C --model gpt-6.2-sol
+```
+
+模型返回结构化草案，由程序写成 `public/task.md`、公开数据、私有量表、参考解、评分程序和错解。先核对科学证据，再运行参考解和错解。冻结后的 `pilot trial` 使用相同的公开材料进行盲做。如果要复试，`--skill` 必须匹配出题时记录的文件摘要，并限于已验证且对应 skill 的评分点。
+
 0279 的历史试验只有一次无 skill、一次带 skill，目标项均为 0/2。内置的一条经验只给出题者。历史数据可以回放验证分流，新增的独立重复要求不能用历史带 skill 那一次来补。

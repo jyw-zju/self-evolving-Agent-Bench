@@ -1,0 +1,373 @@
+[
+  {
+    "id": "01-A",
+    "group": 1,
+    "role": "A",
+    "title": "Optical filter precision release",
+    "maximum": 4
+  },
+  {
+    "id": "01-B",
+    "group": 1,
+    "role": "B",
+    "title": "B 独立重复与均值精度",
+    "maximum": 2
+  },
+  {
+    "id": "01-C",
+    "group": 1,
+    "role": "C",
+    "title": "番荔枝科冠龄图注",
+    "maximum": 2
+  },
+  {
+    "id": "02-A",
+    "group": 2,
+    "role": "A",
+    "title": "大山雀物候 A",
+    "maximum": 2
+  },
+  {
+    "id": "02-B",
+    "group": 2,
+    "role": "B",
+    "title": "大山雀物候 B",
+    "maximum": 2
+  },
+  {
+    "id": "02-C",
+    "group": 2,
+    "role": "C",
+    "title": "大山雀物候 C",
+    "maximum": 2
+  },
+  {
+    "id": "02-C2",
+    "group": 2,
+    "role": "C2",
+    "title": "Two monitoring briefs from one Wytham hatching archive",
+    "maximum": 4
+  },
+  {
+    "id": "03-A",
+    "group": 3,
+    "role": "A",
+    "title": "Portal 野外调查",
+    "maximum": 8
+  },
+  {
+    "id": "03-B",
+    "group": 3,
+    "role": "B",
+    "title": "胰岛切片面积",
+    "maximum": 1
+  },
+  {
+    "id": "03-C",
+    "group": 3,
+    "role": "C",
+    "title": "0858 登记审核",
+    "maximum": 2
+  },
+  {
+    "id": "04-A",
+    "group": 4,
+    "role": "A",
+    "title": "三系列猝灭读数",
+    "maximum": 4
+  },
+  {
+    "id": "04-B",
+    "group": 4,
+    "role": "B",
+    "title": "不同介质的探针校准",
+    "maximum": 2
+  },
+  {
+    "id": "04-C1",
+    "group": 4,
+    "role": "C1",
+    "title": "初始混合物猝灭预算",
+    "maximum": 5
+  },
+  {
+    "id": "04-C2",
+    "group": 4,
+    "role": "C2",
+    "title": "三个介质条件可用性",
+    "maximum": 11
+  },
+  {
+    "id": "05-A",
+    "group": 5,
+    "role": "A",
+    "title": "独立骨架切分验收",
+    "maximum": 2
+  },
+  {
+    "id": "05-B",
+    "group": 5,
+    "role": "B",
+    "title": "性质预测交付对账",
+    "maximum": 2
+  },
+  {
+    "id": "05-C1",
+    "group": 5,
+    "role": "C1",
+    "title": "ESOL 报告比较",
+    "maximum": 15
+  },
+  {
+    "id": "05-C2",
+    "group": 5,
+    "role": "C2",
+    "title": "溶解度报告的共同子集",
+    "maximum": 2
+  },
+  {
+    "id": "06-A",
+    "group": 6,
+    "role": "A",
+    "title": "原子映射入库",
+    "maximum": 5
+  },
+  {
+    "id": "06-B",
+    "group": 6,
+    "role": "B",
+    "title": "档案交叉表与峰身份",
+    "maximum": 2
+  },
+  {
+    "id": "06-C",
+    "group": 6,
+    "role": "C",
+    "title": "独立身份档案与反应图",
+    "maximum": 15
+  },
+  {
+    "id": "07-A",
+    "group": 7,
+    "role": "A",
+    "title": "SH3–PepS4 解离",
+    "maximum": 2
+  },
+  {
+    "id": "07-B",
+    "group": 7,
+    "role": "B",
+    "title": "P460–His140 解离",
+    "maximum": 2
+  },
+  {
+    "id": "07-C",
+    "group": 7,
+    "role": "C",
+    "title": "常压双向活化焓",
+    "maximum": 4
+  },
+  {
+    "id": "08-A",
+    "group": 8,
+    "role": "A",
+    "title": "Hammett 水解归一化",
+    "maximum": 2
+  },
+  {
+    "id": "08-B",
+    "group": 8,
+    "role": "B",
+    "title": "两批速率的尺度核对",
+    "maximum": 2
+  },
+  {
+    "id": "08-C1",
+    "group": 8,
+    "role": "C1",
+    "title": "两介质取代基响应档案 I",
+    "maximum": 2
+  },
+  {
+    "id": "08-C2",
+    "group": 8,
+    "role": "C2",
+    "title": "两介质取代基响应档案 II",
+    "maximum": 2
+  },
+  {
+    "id": "09-A",
+    "group": 9,
+    "role": "A",
+    "title": "初始速率与表观级数",
+    "maximum": 10
+  },
+  {
+    "id": "09-B",
+    "group": 9,
+    "role": "B",
+    "title": "同步稀释的动力学系列",
+    "maximum": 2
+  },
+  {
+    "id": "09-C",
+    "group": 9,
+    "role": "C",
+    "title": "混合设计的动力学档案",
+    "maximum": 2
+  },
+  {
+    "id": "10-A",
+    "group": 10,
+    "role": "A",
+    "title": "高通量反应候选空间",
+    "maximum": 3
+  },
+  {
+    "id": "10-B",
+    "group": 10,
+    "role": "B",
+    "title": "配体比较的支持范围",
+    "maximum": 2
+  },
+  {
+    "id": "10-C1",
+    "group": 10,
+    "role": "C1",
+    "title": "实验板 M 的替代配体审核",
+    "maximum": 2
+  },
+  {
+    "id": "10-C2",
+    "group": 10,
+    "role": "C2",
+    "title": "实验板 J 的替代配体审核",
+    "maximum": 2
+  },
+  {
+    "id": "11-A",
+    "group": 11,
+    "role": "A",
+    "title": "Paired geochronology archive A",
+    "maximum": 2
+  },
+  {
+    "id": "11-B",
+    "group": 11,
+    "role": "B",
+    "title": "Paired geochronology archive B",
+    "maximum": 2
+  },
+  {
+    "id": "11-C",
+    "group": 11,
+    "role": "C",
+    "title": "Recoverable posterior age-gap frequencies",
+    "maximum": 8
+  },
+  {
+    "id": "12-A",
+    "group": 12,
+    "role": "A",
+    "title": "Training A | Timing changes within tagged females",
+    "maximum": 2
+  },
+  {
+    "id": "12-B",
+    "group": 12,
+    "role": "B",
+    "title": "Training B | Cost in a typical monitored spring",
+    "maximum": 2
+  },
+  {
+    "id": "12-C",
+    "group": 12,
+    "role": "C",
+    "title": "A returning-bird timing bulletin",
+    "maximum": 6
+  },
+  {
+    "id": "13-A",
+    "group": 13,
+    "role": "A",
+    "title": "不同介质的探针校准",
+    "maximum": 2
+  },
+  {
+    "id": "13-B",
+    "group": 13,
+    "role": "B",
+    "title": "Tracer channel calibration",
+    "maximum": 4
+  },
+  {
+    "id": "13-C",
+    "group": 13,
+    "role": "C",
+    "title": "Rate ordering with calibration receipts",
+    "maximum": 8
+  },
+  {
+    "id": "14-A",
+    "group": 14,
+    "role": "A",
+    "title": "配体比较的支持范围",
+    "maximum": 2
+  },
+  {
+    "id": "14-B",
+    "group": 14,
+    "role": "B",
+    "title": "Censored recovery in assay blocks",
+    "maximum": 4
+  },
+  {
+    "id": "14-C",
+    "group": 14,
+    "role": "C",
+    "title": "Auditing masked ligand-panel yield",
+    "maximum": 4
+  },
+  {
+    "id": "15-A",
+    "group": 15,
+    "role": "A",
+    "title": "Two-condition equilibrium panel",
+    "maximum": 4
+  },
+  {
+    "id": "15-B",
+    "group": 15,
+    "role": "B",
+    "title": "两批速率的尺度核对",
+    "maximum": 2
+  },
+  {
+    "id": "15-C",
+    "group": 15,
+    "role": "C",
+    "title": "Pressure and temperature meter archive",
+    "maximum": 12
+  },
+  {
+    "id": "16-A",
+    "group": 16,
+    "role": "A",
+    "title": "Apparent reaction orders from initial rates",
+    "maximum": 10
+  },
+  {
+    "id": "16-B",
+    "group": 16,
+    "role": "B",
+    "title": "同步稀释的动力学系列",
+    "maximum": 2
+  },
+  {
+    "id": "16-C",
+    "group": 16,
+    "role": "C",
+    "title": "Prediction under a change in the perturbation direction",
+    "maximum": 10
+  }
+]

@@ -24,7 +24,7 @@ import time
 from urllib.parse import urlparse
 
 
-VERSION = "codex-cli 0.173.0-alpha.4.1"
+VERSIONS = {"codex-cli 0.173.0-alpha.4.1", "codex-cli 0.174.0-alpha.17"}
 DISABLED = ("shell_tool", "unified_exec", "code_mode", "code_mode_host", "browser_use",
             "browser_use_external", "computer_use", "image_generation", "multi_agent",
             "multi_agent_v2", "apps", "plugins", "hooks", "memories", "goals", "sleep_tool",
@@ -109,7 +109,7 @@ class Session:
                                 creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
             self.version = subprocess.run([exe, "--version"], timeout=12, capture_output=True,
                                           check=True, **process_args).stdout.strip()
-            if self.version != VERSION:
+            if self.version not in VERSIONS:
                 raise RuntimeError("unexpected Codex CLI version: " + self.version)
             copy_temporary_login(self.home)
             cmd = [exe, "--no-daemon", "app-server", "--stdio"]

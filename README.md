@@ -64,7 +64,7 @@ python ../abc-demo/C/private/oracle.py
 
 设置本地题组路径。例如在 PowerShell 中运行 `$env:ABC_STUDY_DIR = (Resolve-Path ../abc-demo).Path`，在 Bash 中运行 `export ABC_STUDY_DIR="$(cd ../abc-demo && pwd)"`。每份新设计使用新的题组目录。
 
-真实推理沿用本地试跑的适配器，固定为 `gpt-6.2-sol`、`medium` 和 `codex-cli 0.173.0-alpha.4.1`。运行者需要在可信设备上有相应模型权限、兼容的 CLI 和自己的文件式 ChatGPT 登录。每个角色从独立的临时会话开始。参考反馈、匿名评卷和审核材料也会按角色发给该模型服务。只做上面的离线检查无需 CLI 或登录。
+真实推理沿用本地试跑的适配器，使用 `gpt-6.2-sol` 和 `medium`。适配器支持 `codex-cli 0.173.0-alpha.4.1` 与 `0.174.0-alpha.17`。运行者需要在可信设备上有相应模型权限和自己的文件式 ChatGPT 登录。每个角色从独立的临时会话开始。参考反馈、匿名评卷和审核材料也会按角色发给该模型服务。只做上面的离线检查无需 CLI 或登录。
 
 | 顺序 | 在仓库根目录运行 | 得到什么 |
 | --- | --- | --- |
@@ -78,3 +78,7 @@ python ../abc-demo/C/private/oracle.py
 ### 查看结果
 
 所有运行产物写入 `ABC_STUDY_DIR`。看两组逐次、逐项分数和平均分差，打开 `audit/scores.json`；看两组获得的材料、skill 和预算的核对记录，打开 `audit/isolation.json`。训练得到的 skill 在 `runs/learn/`，六份原答在 `runs/test-*/`，整组审核在 `runs/independent-group/`；各目录的 `seal.json` 指向最终采用的尝试。正式实验的 C、答案、评分文件和运行目录应保存在评测方自己的数据位置。
+
+## EvoLab 16 组开发实验
+
+[题目索引、逐次成绩和实验代码](experiments/evolab-16/README.md)覆盖三条件、五条件和 15-R 跨项目复验。

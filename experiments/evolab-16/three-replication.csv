@@ -1,0 +1,10 @@
+task,condition,rep,status,primary,raw,maximum,model,seconds,tokens
+15-R,base,1,sealed,True,6,6,gpt-5.6-luna,60.876,18456
+15-R,skill,1,sealed,False,4,6,gpt-5.6-luna,57.906,18284
+15-R,rule,1,sealed,False,5,6,gpt-5.6-luna,58.203,19442
+15-R,skill,2,sealed,False,5,6,gpt-5.6-luna,60.044,19877
+15-R,rule,2,sealed,False,5,6,gpt-5.6-luna,45.614,17594
+15-R,base,2,sealed,False,4,6,gpt-5.6-luna,133.693,18207
+15-R,rule,3,sealed,False,4,6,gpt-5.6-luna,71.24,18178
+15-R,base,3,sealed,False,4,6,gpt-5.6-luna,73.673,18389
+15-R,skill,3,sealed,True,6,6,gpt-5.6-luna,41.497,9765
