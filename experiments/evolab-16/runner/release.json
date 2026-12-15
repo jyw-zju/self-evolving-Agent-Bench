@@ -1,0 +1,344 @@
+{
+  "files": {
+    "engine/legacy/account_probe.py": {
+      "sha256": "a7105f2bb1e933329e8d531e891c0ffb51bddeba25ec1d2dba982cc5ae68a7f6"
+    },
+    "engine/legacy/native.py": {
+      "sha256": "3cdc0b07eaf84942c8cad6c91dcc96c4d5ea64d906f242660845f180ab0ebac7",
+      "newline_adjust": 1
+    },
+    "engine/legacy/native_preflight.py": {
+      "sha256": "0d357a3c175210ec98917950f7a48b90ec12a2ad9aa0613298f4719a5e912528",
+      "newline_adjust": 1
+    },
+    "engine/legacy/results_round.py": {
+      "sha256": "e29352a48f326dd1a8e3e950d24364a3c9a3a3179ae0e449e7176fc6bbb9dd2d",
+      "newline_adjust": 1
+    },
+    "engine/legacy/runner_legacy/local_model.py": {
+      "sha256": "b9b049a1d62d8780623a136f3c5c4f62392c4a63e6324226b43cd9958a3ca350"
+    },
+    "engine/legacy/runner_legacy/public_lab.py": {
+      "sha256": "930901715f5c08f816cb5d6649562d631471991b58c153ddc6c4cdf44dbcdcc1"
+    },
+    "engine/legacy/runner_legacy/study.py": {
+      "sha256": "54f1e88f948020f4c4a8dc4abb0e88340f5498674c7e04c7e6c63ae02cb30f4f",
+      "crlf": true
+    },
+    "engine/legacy/supervise.py": {
+      "sha256": "ba5a41cfc004238c25d6bce2f62f8c851da5bf6acb9446751bb342fba472739a"
+    },
+    "engine/legacy/trial.py": {
+      "sha256": "0e5a9a963b8ea8bf104651563f3f312beac95dea542790e0333396817508c936"
+    },
+    "engine/methods.py": {
+      "sha256": "e05674795dfa9c0eaa7a1141e5abf6c00b6a5225b49520f33f25cabf29034828"
+    },
+    "engine/retrieve_five.py": {
+      "sha256": "b9ef4c32f10705cfb712fb41a39d6c0640065c28bf8f4e3056b86c396115869a"
+    },
+    "engine/schedule_five.py": {
+      "sha256": "fd375da45de7b0ccef3c070d62f2906b3316d392ce05b4a5fae7ceae96b99a1c"
+    },
+    "engine/score_five.py": {
+      "sha256": "733ade07e27b2b2c76bd6ea16fa0747b8a021a0720d25d42c037e4e556ed2dc7"
+    },
+    "engine/solve_five.py": {
+      "sha256": "e1a5283957b1be8ca02e44c6793f7a6dfc16876ded7e54157df242e24cd220f8"
+    },
+    "studies/decision-pairs/controls.py": {
+      "sha256": "81f73c878529221cbab5901c7831bc2382a571da8f99586d467c2dedf113834f",
+      "newline_adjust": 1
+    },
+    "studies/decision-pairs/design.py": {
+      "sha256": "c40efc375bb9eaad0290a2e495a6082d52f0478ccc2f57326aff8a1f49eea1dd",
+      "newline_adjust": 1
+    },
+    "studies/decision-pairs/judge.py": {
+      "sha256": "ef0a1ec3bd21b604c9296cd5971350d5cf394ead4d126c647fbdf134b087086f",
+      "newline_adjust": 1
+    },
+    "studies/decision-pairs/run.py": {
+      "sha256": "8c599220a64b425fa2575a7a049230d44791dda7790f345ff3a1894c3a79de65",
+      "newline_adjust": 1
+    },
+    "studies/dual-scope/audit.py": {
+      "sha256": "d753f01607c6fe76add041f09a3a493e353d6d18fb64ae5e5e164ac8b38a3e89"
+    },
+    "studies/dual-scope/design.py": {
+      "sha256": "ec2f54cf786eb0d7bc09afc718d66b07d5c8b9ac1b6b563524068494b14f4ee2"
+    },
+    "studies/dual-scope/grade.py": {
+      "sha256": "7d3ef9949ad9f8f01f6bba297a1d84b06bc3f0209c618ec5a5757798df926333",
+      "newline_adjust": -1
+    },
+    "studies/dual-scope/runner.py": {
+      "sha256": "ad53993f275ffc7aedab77b4a04369f4cda5822622c5f9e64f2f3c5bdd6b0c37",
+      "newline_adjust": -1
+    },
+    "studies/dual-scope/validate.py": {
+      "sha256": "e6901e646f9040be1288c490b6ae94318769dee81a7523141b3476e39156699a"
+    },
+    "studies/esol-order/experiment.py": {
+      "sha256": "f5aed8902eddd6aca8780cf652277908dd4a8c31146affada35bd3f11bea1de0",
+      "original_sha256": "96f2cf8a8877f43d972b15dd35000385d9aac0dbf1d6cb137acf3bf1c52c30c7",
+      "change": "externalize the frozen excerpt and omit keyed endpoint names"
+    },
+    "studies/feedback/ablation.py": {
+      "sha256": "ce0911e643ed4344598daba1831e8ef800d5f0f4bc72caa962bb42e455379916",
+      "newline_adjust": 1
+    },
+    "studies/feedback/feedback.py": {
+      "sha256": "cb7a5ad85ae24680bd65c7012294ddc60d9067335d2050dbbec1b81025cc70b3",
+      "original_sha256": "3bb06937e1952300a170d65a389fc28cf87dcb204426e9cc5a5c875305876d70",
+      "change": "load the reviewed per-submission evidence from a private input"
+    },
+    "studies/feedback/old_convert.py": {
+      "sha256": "b144ee5beafa2e9d8eb8fb170f0afa952b35b99899130011b374255d87aa558e",
+      "crlf": true
+    },
+    "studies/feedback/pre_session.py": {
+      "sha256": "d7b707bb53f3b18d839b94c1244b32e1e2edb84f13ae4a362786c78b6a11c903"
+    },
+    "studies/feedback/run.py": {
+      "sha256": "a0a5fedd6e58830b7bcd6f1efbc4f2fefa9536ef52f155c33c6ab405c7092805"
+    },
+    "studies/first/engine/local_model.py": {
+      "sha256": "0e23a12a459f26936412128ba76c7d731393957fe0c2c99a275ed386f495115a"
+    },
+    "studies/first/engine/study.py": {
+      "sha256": "833adaa3fb8eadc6f302771224202059f96de72c1e85d28f86ead4a54429c43f",
+      "crlf": true
+    },
+    "studies/first/retrieval.py": {
+      "sha256": "af3e6f9fb7e5aed664fa25724450bf4ae7dca1d77d08b8364105cb55f918c100",
+      "crlf": true,
+      "newline_adjust": 1
+    },
+    "studies/first/run.py": {
+      "sha256": "3a722968c16d6112cc58eb6948fd5131e95a0a5c6458fed27c471426a67fc9c7",
+      "newline_adjust": 1
+    },
+    "studies/information/ablation.py": {
+      "sha256": "9c464dfcc58993d79778995a0f2c945bfa128f60c83b65f5a1faf22d3d6a7a9b"
+    },
+    "studies/information/run.py": {
+      "sha256": "f2d5790bcc02086065540f19aa94017f6468a6b583b20bb40d6615a4b1f4c635"
+    },
+    "studies/paired-free/run_pair.py": {
+      "sha256": "2f0fb358c82434cf6dbbc65a67878bbe2887ead59640da7c23aa8e2586682a50"
+    },
+    "studies/paired-scale/execute.py": {
+      "sha256": "fb2b811753532e827f33c650f48cec8817d1413511d87f65cc7c5a87edfa331f"
+    },
+    "studies/paired-three/run_pair.py": {
+      "sha256": "8681839f99d8d20f233c269e1cfeca8b8206fc380c727ae49eaab11e93f82ff7",
+      "crlf": true
+    },
+    "studies/retro/run.py": {
+      "sha256": "ed9d8763eeb79ab59d8209425042b4feb725f67da53e711484c219f3db8a4cdb"
+    },
+    "studies/retro/session.py": {
+      "sha256": "0704a29de85930feb1b85de2df2aabdcb94ba4de09c9d2dcae2bcb2dd078c4b2"
+    },
+    "studies/retro/verify.py": {
+      "sha256": "3cb4649dc0f24e76b4b8dbad19dd84238968163c5778d893612669a1ac813bc0"
+    },
+    "studies/trajectory/casebook.py": {
+      "sha256": "309aca3dca3ef2dde42b5fec281bec91ff18492a80650a9cbfe51c76c317e05c"
+    },
+    "studies/trajectory/health.py": {
+      "sha256": "8ab0133fc1bb4ac2f554f04d0a4e2673777932789a628aa312d37a133e5a3290"
+    },
+    "studies/trajectory/method_sources/sources.json": {
+      "sha256": "b257bfeccdabf44e8a7eb76d0705a75e7904a1938d1e6609efede778d6692342",
+      "crlf": true
+    },
+    "studies/trajectory/new_methods.py": {
+      "sha256": "8df365adf19dfdf706702bd665565ae2b577d9bbebd23014c2cfdb8fcc315944"
+    },
+    "studies/trajectory/run.py": {
+      "sha256": "ab7ddbe4623f435acf387ebcd7131e5a2ce997d660995b0246fe4e2a57c61aa8"
+    },
+    "studies/trajectory/solver_adapter.py": {
+      "sha256": "a586972aadbdfb997221a93cf920008b38c8d1c148c08b93ad2b2e0e0eadd73e"
+    },
+    "studies/trajectory/solver_adapter_check.py": {
+      "sha256": "6952fbf9de571bc73cae4c2b10a37eba58c4a68b17aabc018da4e8a5140206bb"
+    },
+    "studies/trajectory/verify_casebook.py": {
+      "sha256": "aaed4498fa11c1d0d87a96aa3206d9868dc92eb7a456f776257adc85a179798c"
+    },
+    "studies/v2/learn_v2.py": {
+      "sha256": "57f33a62eb2374fc13347895fed5d0adf34e16b82cd198cea053be057c8cd405"
+    },
+    "studies/v2/rb_v2.py": {
+      "sha256": "ce93b0ee41a0a233afdeb2ef13e0269ba47f8f9518d99efa66405d2725f62b2e"
+    },
+    "studies/v2/schedule.py": {
+      "sha256": "125c563d02f132b6d847c096c0c0f0007a2839ea61fd45482e4695af4ecd6dc0"
+    },
+    "studies/v2/score_v2.py": {
+      "sha256": "261b569846adf058fb5dd9d8cf0461ef79baca89caa568996f56f5fccafa9109"
+    },
+    "studies/v2/solve_v2.py": {
+      "sha256": "f3926213e0dd1f81f590316d5bf3bc942101e9fcf3fd4f7888a0fa09c00b51cf"
+    },
+    "studies/wine-check/run_blind.py": {
+      "sha256": "fe66347e17e846e96136d34b441ab6d3bab8b8eec0fc898bf5ae1d17f491c6cb"
+    },
+    "studies/wine-check/score.py": {
+      "sha256": "33cef316340709cf8e24280b4c8a1ca250a8e465c2ddfc97669f3e719ca6aeb3"
+    }
+  },
+  "layout": {
+    "frozen-16-20261210-fA5ZLg7I": {
+      "code/engine/local_model.py": "studies/first/engine/local_model.py",
+      "code/engine/public_lab.py": "engine/legacy/runner_legacy/public_lab.py",
+      "code/engine/study.py": "studies/first/engine/study.py",
+      "code/retrieval.py": "studies/first/retrieval.py",
+      "code/run.py": "studies/first/run.py"
+    },
+    "five12-20261210-7921fe13": {
+      "engine/legacy/account_probe.py": "engine/legacy/account_probe.py",
+      "engine/legacy/native.py": "engine/legacy/native.py",
+      "engine/legacy/native_preflight.py": "engine/legacy/native_preflight.py",
+      "engine/legacy/results_round.py": "engine/legacy/results_round.py",
+      "engine/legacy/runner_legacy/local_model.py": "engine/legacy/runner_legacy/local_model.py",
+      "engine/legacy/runner_legacy/public_lab.py": "engine/legacy/runner_legacy/public_lab.py",
+      "engine/legacy/runner_legacy/study.py": "engine/legacy/runner_legacy/study.py",
+      "engine/legacy/supervise.py": "engine/legacy/supervise.py",
+      "engine/legacy/trial.py": "engine/legacy/trial.py",
+      "engine/methods.py": "engine/methods.py",
+      "engine/retrieve_five.py": "engine/retrieve_five.py",
+      "engine/schedule_five.py": "engine/schedule_five.py",
+      "engine/score_five.py": "engine/score_five.py",
+      "engine/solve_five.py": "engine/solve_five.py"
+    },
+    "v2-05-15-51-20261211-9d34e6": {
+      "code/learn_v2.py": "studies/v2/learn_v2.py",
+      "code/legacy/account_probe.py": "engine/legacy/account_probe.py",
+      "code/legacy/native.py": "engine/legacy/native.py",
+      "code/legacy/native_preflight.py": "engine/legacy/native_preflight.py",
+      "code/legacy/results_round.py": "engine/legacy/results_round.py",
+      "code/legacy/runner_legacy/local_model.py": "engine/legacy/runner_legacy/local_model.py",
+      "code/legacy/runner_legacy/public_lab.py": "engine/legacy/runner_legacy/public_lab.py",
+      "code/legacy/runner_legacy/study.py": "engine/legacy/runner_legacy/study.py",
+      "code/legacy/supervise.py": "engine/legacy/supervise.py",
+      "code/legacy/trial.py": "engine/legacy/trial.py",
+      "code/methods_v1.py": "engine/methods.py",
+      "code/rb_v2.py": "studies/v2/rb_v2.py",
+      "code/retrieve_v1.py": "engine/retrieve_five.py",
+      "code/schedule.py": "studies/v2/schedule.py",
+      "code/score_v2.py": "studies/v2/score_v2.py",
+      "code/solve_v2.py": "studies/v2/solve_v2.py"
+    },
+    "abc-trajectory-8arm-20261212-r1": {
+      "code/casebook.py": "studies/trajectory/casebook.py",
+      "code/health.py": "studies/trajectory/health.py",
+      "code/method_sources/sources.json": "studies/trajectory/method_sources/sources.json",
+      "code/new_methods.py": "studies/trajectory/new_methods.py",
+      "code/run.py": "studies/trajectory/run.py",
+      "code/solver_adapter.py": "studies/trajectory/solver_adapter.py",
+      "code/solver_adapter_check.py": "studies/trajectory/solver_adapter_check.py",
+      "code/verify_casebook.py": "studies/trajectory/verify_casebook.py"
+    },
+    "esol-ace-2x2-20261212-r1": {
+      "code/experiment.py": "studies/esol-order/experiment.py"
+    },
+    "pair05-freesolv-20261212-v1": {
+      "runner/account_probe.py": "engine/legacy/account_probe.py",
+      "runner/run_pair.py": "studies/paired-free/run_pair.py",
+      "runner/runner_legacy/local_model.py": "engine/legacy/runner_legacy/local_model.py",
+      "runner/runner_legacy/public_lab.py": "engine/legacy/runner_legacy/public_lab.py",
+      "runner/runner_legacy/study.py": "engine/legacy/runner_legacy/study.py",
+      "runner/trial.py": "engine/legacy/trial.py"
+    },
+    "ft3-sleep-ceramic-seed-20261212-v1": {
+      "runner/account_probe.py": "engine/legacy/account_probe.py",
+      "runner/run_pair.py": "studies/paired-three/run_pair.py",
+      "runner/runner_legacy/local_model.py": "engine/legacy/runner_legacy/local_model.py",
+      "runner/runner_legacy/public_lab.py": "engine/legacy/runner_legacy/public_lab.py",
+      "runner/runner_legacy/study.py": "engine/legacy/runner_legacy/study.py",
+      "runner/trial.py": "engine/legacy/trial.py"
+    },
+    "p15-cert-pair-20261212-v1": {
+      "run/execute.py": "studies/paired-scale/execute.py",
+      "run/vendor/account_probe.py": "engine/legacy/account_probe.py",
+      "run/vendor/runner_legacy/local_model.py": "engine/legacy/runner_legacy/local_model.py",
+      "run/vendor/runner_legacy/public_lab.py": "engine/legacy/runner_legacy/public_lab.py",
+      "run/vendor/runner_legacy/study.py": "engine/legacy/runner_legacy/study.py",
+      "run/vendor/trial.py": "engine/legacy/trial.py"
+    },
+    "01C-transfer-recheck-20261211": {
+      "run_blind.py": "studies/wine-check/run_blind.py",
+      "score.py": "studies/wine-check/score.py"
+    },
+    "abc-info-ablation-20261212-r1": {
+      "code/ablation.py": "studies/information/ablation.py",
+      "code/casebook.py": "studies/trajectory/casebook.py",
+      "code/health.py": "studies/trajectory/health.py",
+      "code/run.py": "studies/information/run.py",
+      "code/solver_adapter.py": "studies/trajectory/solver_adapter.py",
+      "code/solver_adapter_check.py": "studies/trajectory/solver_adapter_check.py",
+      "code/verify_casebook.py": "studies/trajectory/verify_casebook.py"
+    },
+    "retro-pilot": {
+      "pilot/run.py": "studies/retro/run.py",
+      "pilot/session.py": "studies/retro/session.py",
+      "pilot/vendor/local_model.py": "studies/first/engine/local_model.py",
+      "pilot/verify.py": "studies/retro/verify.py"
+    },
+    "abc-feedback-20261212-r1": {
+      "code/ablation.py": "studies/feedback/ablation.py",
+      "code/casebook.py": "studies/trajectory/casebook.py",
+      "code/feedback.py": "studies/feedback/feedback.py",
+      "code/health.py": "studies/trajectory/health.py",
+      "code/old_convert.py": "studies/feedback/old_convert.py",
+      "code/pre_session.py": "studies/feedback/pre_session.py",
+      "code/run.py": "studies/feedback/run.py",
+      "code/solver_adapter.py": "studies/trajectory/solver_adapter.py",
+      "code/solver_adapter_check.py": "studies/trajectory/solver_adapter_check.py",
+      "code/verify_casebook.py": "studies/trajectory/verify_casebook.py"
+    },
+    "dual-scope-20261212-r1": {
+      "code/audit.py": "studies/dual-scope/audit.py",
+      "code/design.py": "studies/dual-scope/design.py",
+      "code/grade.py": "studies/dual-scope/grade.py",
+      "code/legacy/account_probe.py": "engine/legacy/account_probe.py",
+      "code/legacy/native.py": "engine/legacy/native.py",
+      "code/legacy/runner_legacy/local_model.py": "engine/legacy/runner_legacy/local_model.py",
+      "code/legacy/runner_legacy/public_lab.py": "engine/legacy/runner_legacy/public_lab.py",
+      "code/legacy/runner_legacy/study.py": "engine/legacy/runner_legacy/study.py",
+      "code/legacy/trial.py": "engine/legacy/trial.py",
+      "code/method_sources/sources.json": "studies/trajectory/method_sources/sources.json",
+      "code/new_methods.py": "studies/trajectory/new_methods.py",
+      "code/runner.py": "studies/dual-scope/runner.py",
+      "code/solver_adapter.py": "studies/trajectory/solver_adapter.py",
+      "code/solver_adapter_check.py": "studies/trajectory/solver_adapter_check.py",
+      "code/validate.py": "studies/dual-scope/validate.py"
+    },
+    "abc-decision-pairs-48-20261212-r1": {
+      "code/ablation.py": "studies/information/ablation.py",
+      "code/casebook.py": "studies/trajectory/casebook.py",
+      "code/controls.py": "studies/decision-pairs/controls.py",
+      "code/design.py": "studies/decision-pairs/design.py",
+      "code/health.py": "studies/trajectory/health.py",
+      "code/judge.py": "studies/decision-pairs/judge.py",
+      "code/run.py": "studies/decision-pairs/run.py",
+      "code/solver_adapter.py": "studies/trajectory/solver_adapter.py",
+      "code/solver_adapter_check.py": "studies/trajectory/solver_adapter_check.py"
+    },
+    "round2-20261210-fc499189": {
+      "engine/account_probe.py": "engine/legacy/account_probe.py",
+      "engine/native.py": "engine/legacy/native.py",
+      "engine/native_preflight.py": "engine/legacy/native_preflight.py",
+      "engine/results_round.py": "engine/legacy/results_round.py",
+      "engine/runner_legacy/local_model.py": "engine/legacy/runner_legacy/local_model.py",
+      "engine/runner_legacy/public_lab.py": "engine/legacy/runner_legacy/public_lab.py",
+      "engine/runner_legacy/study.py": "engine/legacy/runner_legacy/study.py",
+      "engine/supervise.py": "engine/legacy/supervise.py",
+      "engine/trial.py": "engine/legacy/trial.py"
+    }
+  }
+}

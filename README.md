@@ -1,5 +1,7 @@
 # 科学任务组的构造与冻结经验迁移评测
 
+**看做题对照实验**，从[实验代码与复算说明](experiments/evolab-16/runner/README.md)进入。这里可以找到[三条件训练与作答](experiments/evolab-16/runner/engine/legacy/trial.py)、[五条件经验生成](experiments/evolab-16/runner/engine/methods.py)、[八条件轨迹实验](experiments/evolab-16/runner/studies/trajectory/run.py)和后续消融与跨项目复验。
+
 开发新题组可从[C 先盲做，再出 A/B](Sci-Harbor-task-group-transfer/tb-sci-bench/examples/task-group/C先盲做.md)开始。先检查目标模型实际漏掉哪条科学证据，再决定是否投入训练题。
 
 最新的 [0279 和 0105 开发案例](cases/) 包含训练材料、测试委托和有无冻结经验的实测对照。更新后的[组装前选点检查](Sci-Harbor-task-group-transfer/tb-sci-bench/examples/task-group/README.md)会试交训练答案、分别省略关键判断，并用预先冻结的完整常规方法复核 C。
@@ -81,4 +83,4 @@ python ../abc-demo/C/private/oracle.py
 
 ## EvoLab 16 组开发实验
 
-[题目索引、逐次成绩和实验代码](experiments/evolab-16/README.md)覆盖三条件、五条件和 15-R 跨项目复验。
+[题目索引与逐次成绩](experiments/evolab-16/README.md)覆盖三条件、五条件和 15-R 跨项目复验。运行 `python -B experiments/evolab-16/runner/check.py --table` 可从 453 条公开记录重建成绩表。[实验代码索引](experiments/evolab-16/runner/README.md)列出了各轮入口、允许使用的训练信息和重跑依赖。

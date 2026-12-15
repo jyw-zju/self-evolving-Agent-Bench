@@ -1,5 +1,9 @@
 # EvoLab 16 组开发实验
 
+[做题对照实验代码与复算说明](runner/README.md) · [三条件](runner/engine/legacy/trial.py) · [五条件](runner/engine/schedule_five.py) · [八条件](runner/studies/trajectory/run.py) · [训练信息消融](runner/studies/information/ablation.py) · [跨项目复验](runner/studies/decision-pairs/run.py)
+
+下表汇总三、五条件的 453 条公开记录。后续实验的入口与条件见[实验清单](runner/README.md#实验入口)。在仓库根目录运行 `python -B experiments/evolab-16/runner/check.py --table` 可离线重建本表。
+
 题目索引包含 16 组共 53 个 A/B/C 位置。每个 CSV 按题号、条件和重复编号给出原始分、主项判定、耗时和可用 token 用量。三条件覆盖 21 道原留出题和 15-R，五条件覆盖 17 道原留出题。
 
 | 批次 | 题号 | 条件 | 主项通过 | 三次原分 | 满分 |
@@ -158,4 +162,4 @@
 
 题面与数据、私有评分材料、原答、冻结经验及工具轨迹通过受限材料包分发。公开 CSV 使用实验内的重复编号，省略会话标识和原文。
 
-运行与复算代码位于 runner/engine。复算需要相应版本的受限材料包及 protocol.json。五条件方法依赖固定版本的 GDPevo 5082a777379156a048881e94940d640702e5e09a 和 ReasoningBank ed80611788292ea739f1effd31f16c53823b8a0d。
+如需对原答重新评分，需另备相应版本的受限材料包和 `protocol.json`。各轮脚本与上游依赖见[恢复目录与依赖](runner/README.md#在受限环境恢复目录)。

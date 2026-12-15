@@ -1,0 +1,44 @@
+{
+  "clin/model_utils.py": {
+    "repo": "allenai/clin",
+    "revision": "d96c02887f9ee705c1228389cf605f749b86d26d",
+    "git_blob_sha1": "27a0fb7991fb8c6688be64373780faaee5af744d",
+    "sha256": "296185a1ecbb02a6a88d2c99a62d7a20a4cfe273973d70e3edb366ac6a4b3cdb",
+    "url": "https://raw.githubusercontent.com/allenai/clin/d96c02887f9ee705c1228389cf605f749b86d26d/model_utils.py"
+  },
+  "ace/ace/prompts/reflector.py": {
+    "repo": "ace-agent/ace",
+    "revision": "82709de050e1db6e6ef2f07bcb0393560b94992a",
+    "git_blob_sha1": "7b9f841b4133c2277f9c098ae334f4f0f6dbda7a",
+    "sha256": "72b343ce2781531dac2fd765543410b6abfc4817c39078dd4f83187c4d217e9c",
+    "url": "https://raw.githubusercontent.com/ace-agent/ace/82709de050e1db6e6ef2f07bcb0393560b94992a/ace/prompts/reflector.py"
+  },
+  "ace/ace/prompts/curator.py": {
+    "repo": "ace-agent/ace",
+    "revision": "82709de050e1db6e6ef2f07bcb0393560b94992a",
+    "git_blob_sha1": "11c53a37f5db6c395f7ab26e78b69cbed7fe30d3",
+    "sha256": "eb03d59b3f3593832f730a798199b581ad797acd503c47d1737616c68cf26107",
+    "url": "https://raw.githubusercontent.com/ace-agent/ace/82709de050e1db6e6ef2f07bcb0393560b94992a/ace/prompts/curator.py"
+  },
+  "ace/LICENSE.txt": {
+    "repo": "ace-agent/ace",
+    "revision": "82709de050e1db6e6ef2f07bcb0393560b94992a",
+    "git_blob_sha1": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "url": "https://raw.githubusercontent.com/ace-agent/ace/82709de050e1db6e6ef2f07bcb0393560b94992a/LICENSE.txt"
+  },
+  "dc/prompts/curator_prompt_for_dc_cumulative.txt": {
+    "repo": "suzgunmirac/dynamic-cheatsheet",
+    "revision": "5cfe3c37e8e52b1d858d0f3df46e7f17c50991b9",
+    "git_blob_sha1": "4ce3b822be749add83129a0aa5f7cab2136c5990",
+    "sha256": "2b93bd3347b4878fb50c0674cb642d3ba3939cf0442680a3978ab1449bfe3dc0",
+    "url": "https://raw.githubusercontent.com/suzgunmirac/dynamic-cheatsheet/5cfe3c37e8e52b1d858d0f3df46e7f17c50991b9/prompts/curator_prompt_for_dc_cumulative.txt"
+  },
+  "dc/LICENSE": {
+    "repo": "suzgunmirac/dynamic-cheatsheet",
+    "revision": "5cfe3c37e8e52b1d858d0f3df46e7f17c50991b9",
+    "git_blob_sha1": "2f5d880f0689099bf148ce945ddc164cc9b7f5d1",
+    "sha256": "a4df4dc6609de8582e24c3bd5d69af28a7e836df9196a0685065bbc18af5ad72",
+    "url": "https://raw.githubusercontent.com/suzgunmirac/dynamic-cheatsheet/5cfe3c37e8e52b1d858d0f3df46e7f17c50991b9/LICENSE"
+  }
+}

@@ -1,0 +1,231 @@
+{
+  "three-first": {
+    "version": "frozen-16-20261210-fA5ZLg7I",
+    "slots": 27,
+    "conditions": [
+      "base",
+      "rule",
+      "skill"
+    ],
+    "ordered_sha256": "80dd60161978e25cdfc967f4a372c9318235e47defdcf25407f13f5b56133d47",
+    "positions_sha256": "19770e444cfb7297fdf45dbce75799bfd35c7955ad5dc7adc8208728d58a273d",
+    "scores": "three-first.csv",
+    "csv_lf_sha256": "7222378f48b2f23d8e5c8b97e84842d5f3b04395a33a3d2f7a1f8fbdc08a5b02"
+  },
+  "three-esol": {
+    "version": "frozen-16-20261210-fA5ZLg7I",
+    "slots": 18,
+    "conditions": [
+      "base",
+      "rule",
+      "skill"
+    ],
+    "ordered_sha256": "7070bb558b2f7b978518f123b0646db192407e423f5fc3f0eff76f9f9d1c856e",
+    "positions_sha256": "8e9f2f10f087902e8e7a278724a202d20807dadcaa7bee944af898eb24ffe05a",
+    "scores": "three-esol.csv",
+    "csv_lf_sha256": "0a309eb388afd07b4ac5f4d1feb6293e26729b673165af4635a380504c6365b9"
+  },
+  "three-expanded": {
+    "version": "round2-20261210-fc499189",
+    "slots": 144,
+    "conditions": [
+      "base",
+      "rule",
+      "skill"
+    ],
+    "ordered_sha256": "ef7d4b03a08ddbc2acd2b803b2a1617816ed6a65d8618aa28c6873a57ff93a34",
+    "positions_sha256": "0ba8b428ad693706c960dd1c7758d61a604afce8c329b40a5b8121e32ab57240",
+    "scores": "three-expanded.csv",
+    "csv_lf_sha256": "25a67a00ad8bd3114efd607b64f6e0486977f9c878ecff1301b79dd6412bfad0"
+  },
+  "three-replication": {
+    "version": "round2-20261210-fc499189",
+    "slots": 9,
+    "conditions": [
+      "base",
+      "rule",
+      "skill"
+    ],
+    "ordered_sha256": "3237b56a6682adf62753ad1ca583fc91be7efcb5e6e75a38f72cf39bb382d3e6",
+    "positions_sha256": "c25dcdbf1248aff6cbf429b4867a9843c43f4608cfa4a61c41bf5265d5a73ea3",
+    "scores": "three-replication.csv",
+    "csv_lf_sha256": "13866b034c78e61002d5fc976edeab651947eb52109ec7811126c8eec746145e"
+  },
+  "five-esol": {
+    "version": "frozen-16-20261210-fA5ZLg7I",
+    "slots": 15,
+    "conditions": [
+      "base",
+      "demo-summary",
+      "gdpevo-creator",
+      "reasoningbank",
+      "trace-summary"
+    ],
+    "ordered_sha256": "8f07237aad802cbc1ad899b87ea2962251ce29f94523fd4996356c909f971262",
+    "positions_sha256": "de3604e70ecf6ab8127d789d3b085e94076c7433214240331737b1c7d0d98820",
+    "scores": "five-esol.csv",
+    "csv_lf_sha256": "3a7079bbb49bb48948809286e6884f42aab78fc2ceebe8c7924ea410f71bb045"
+  },
+  "five-expanded": {
+    "version": "five12-20261210-7921fe13",
+    "slots": 240,
+    "conditions": [
+      "base",
+      "demo-summary",
+      "gdpevo-creator",
+      "reasoningbank",
+      "trace-summary"
+    ],
+    "ordered_sha256": "dc001e2b1134d08acf1b6126318f96255509c5865021ab298cd8136646a4a8ff",
+    "positions_sha256": "a95186f9e3e6684d9a8bae700d6d9cd3106ab13e7313934bd4ddb66015117120",
+    "scores": "five-expanded.csv",
+    "csv_lf_sha256": "bec46f98f280e845e02e0debbbc50521ab9cfc4dedd12d0d693e49a46fd2572d"
+  },
+  "v2": {
+    "version": "v2-05-15-51-20261211-9d34e6",
+    "slots": 51,
+    "conditions": [
+      "base",
+      "demo-summary",
+      "gdpevo-creator",
+      "old-skill",
+      "reasoningbank",
+      "rule",
+      "skill",
+      "trace-summary"
+    ],
+    "ordered_sha256": "54611f4ec8c86f0b0451625ee2ad18b08aa63eb36a170fe3e87a4a04347f1fbc",
+    "positions_sha256": "7faa4e95394805a74050bd6f49192474360545bf6925d69a0bc8479c5b1091e2"
+  },
+  "trajectory": {
+    "version": "abc-trajectory-8arm-20261212-r1",
+    "slots": 456,
+    "conditions": [
+      "ace-replay",
+      "base",
+      "clin-replay",
+      "dc-cumulative-replay",
+      "demo-summary",
+      "gdpevo-creator",
+      "reasoningbank",
+      "trace-summary"
+    ],
+    "ordered_sha256": "4f4e63bcede4b54ae97b7c4a129ad2355f42aa732d0387851dc4fc485c19192c",
+    "positions_sha256": "0d8a346642096eb22c68222fefc3837efd887ac2e55b54fbd1daae57d369af43"
+  },
+  "esol-order": {
+    "version": "esol-ace-2x2-20261212-r1",
+    "slots": 12,
+    "conditions": [
+      "DG",
+      "DM",
+      "KG",
+      "KM"
+    ],
+    "ordered_sha256": "ef8b4173d027f2d6985515a46c7a4ee0112b12ff31f9d4ab261ecb5fa5a73383",
+    "positions_sha256": "5ce79336ea6cd8cd0a7fac03f3b7330ea6e562f29d39b3fe975ec0a4ab987ef7"
+  },
+  "paired-free": {
+    "version": "pair05-freesolv-20261212-v1",
+    "slots": 18,
+    "conditions": [
+      "base",
+      "reasoningbank",
+      "trace-summary"
+    ],
+    "ordered_sha256": "617da97bed0a2b042b0e95a9cf5e8a143c73d47d7c649d815e39c0042a79a3c8",
+    "positions_sha256": "613ab85fc0df473b0526a280a48268a536a48c8842b6ed803c44349907dc3a90"
+  },
+  "paired-three": {
+    "version": "ft3-sleep-ceramic-seed-20261212-v1",
+    "slots": 36,
+    "conditions": [
+      "base",
+      "skill"
+    ],
+    "ordered_sha256": "cd78de14233b2321a6838012e4de92b14803d938de00cca382e515602b83ef6b",
+    "positions_sha256": "200474f608684aa8a464c1ae929c29b76ecb31138c93dd25db77536ce08d18b3"
+  },
+  "paired-scale": {
+    "version": "p15-cert-pair-20261212-v1",
+    "slots": 18,
+    "conditions": [
+      "base",
+      "rule",
+      "skill"
+    ],
+    "ordered_sha256": "cde9cf4338beccf96524de66b4eb5348ae8ff4fd89b5565818fc23201f716bf9",
+    "positions_sha256": "9df8ef4f348ed34f1d9895515368bfb3031728c69afff9532a3c1f041d4ff1c4"
+  },
+  "wine-check": {
+    "version": "01C-transfer-recheck-20261211",
+    "slots": 9,
+    "conditions": [
+      "base",
+      "hint",
+      "rb"
+    ],
+    "ordered_sha256": "461d7d052f10cd56378b4330fed2f202187ae862c0f9a4f89e6c0d73b56ee53f",
+    "positions_sha256": "aa8b5704e44a1cc1fe94cb53204b5b456a17ec645f30a61533d641da9a2100a3"
+  },
+  "information": {
+    "version": "abc-info-ablation-20261212-r1",
+    "slots": 90,
+    "conditions": [
+      "E0",
+      "E1",
+      "E2",
+      "E3",
+      "E4"
+    ],
+    "ordered_sha256": "4135cbe1ea5f223d18ca9cc333af34c2783e72fa6359df51aa9eee2f31d749fa",
+    "positions_sha256": "b221e5f2e75f419441e8b23aefb36f47571a2991904b6f52037c84ba4f6edc75"
+  },
+  "retro": {
+    "version": "retro-pilot",
+    "slots": 6,
+    "conditions": [
+      "base",
+      "skill"
+    ],
+    "ordered_sha256": "b332cdd559f40e4de299086f771d34957d05a0fac43600fa54a412202e57c774",
+    "positions_sha256": "75f8d601cf180b036f264738299726404faecb873c02cbef1c7f2636d2f9835b"
+  },
+  "feedback": {
+    "version": "abc-feedback-20261212-r1",
+    "slots": 54,
+    "conditions": [
+      "F0",
+      "F1",
+      "F2"
+    ],
+    "ordered_sha256": "e353a9fda117abee0c757fe655c4c0a8dab671fddaeb69cb53d1fb2380e10b1e",
+    "positions_sha256": "dca752df0bb15d7e34813a11a07ddd1dd6fccf652e68fa18a6a2b8d1bdb8c96e"
+  },
+  "dual-scope": {
+    "version": "dual-scope-20261212-r1",
+    "slots": 72,
+    "conditions": [
+      "ace-ctrl",
+      "ace-rel",
+      "base",
+      "rule",
+      "trace-ctrl",
+      "trace-rel"
+    ],
+    "ordered_sha256": "a3cfb4e2a3cdd2e77d33e483d3d643ff5d107e6ab124a02f9b30c1c38e1bb6cb",
+    "positions_sha256": "b5f514035792817b9efac6e2995af12253fb5c8a6c022aa80645aec3c5b7b24a"
+  },
+  "decision-pairs": {
+    "version": "abc-decision-pairs-48-20261212-r1",
+    "slots": 48,
+    "conditions": [
+      "E0",
+      "E1",
+      "E4",
+      "E4R"
+    ],
+    "ordered_sha256": "52dc46c5e3429919e628d4970beae40f1823ea419f06c478d58f2f8963c651c6",
+    "positions_sha256": "828b7132d9a11662a1180399f6402ac8eff7ac5ff6c4f3a6eecd22ec5258b59c"
+  }
+}
